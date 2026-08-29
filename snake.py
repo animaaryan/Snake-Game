@@ -42,6 +42,13 @@ class Snake:
         if abs(self.head.ycor() - self.second.ycor()) > 15:
             self.head.setheading(RIGHT)
 
+    def reset(self):
+        for seg in self.segments:
+            seg.goto(1000, 1000)
+        self.segments.clear()
+        self.create_snake()
+        self.head = self.segments[0]
+
     def add_segment(self, position):
         # Create a turtle head
         head = Turtle(shape="square")
