@@ -1,4 +1,3 @@
-from pydoc import text
 from turtle import Turtle
 
 ALIGNMENT = "center"
