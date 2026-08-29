@@ -1,3 +1,4 @@
+from pydoc import text
 from turtle import Turtle
 
 ALIGNMENT = "center"
@@ -10,7 +11,8 @@ class Score(Turtle):
         self.score = 0
         self.color("white")
         self.penup()
-        self.highscore = 0
+        with open("high_scores.txt") as data:
+            self.highscore = int(data.read())
         self.goto(0, 250)
         self.hideturtle()
         self.update_scoreboard()
@@ -22,6 +24,9 @@ class Score(Turtle):
     def reset_scoreboard(self):
         if self.score > self.highscore:
             self.highscore = self.score
+            with open("high_scores.txt", "w") as data:
+                data.write(f"{self.highscore}")
+
         self.score = 0
         self.update_scoreboard()
 
